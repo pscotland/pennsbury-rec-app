@@ -1,9 +1,10 @@
 import { IMAGES } from '../../../core/constants/images';
-import type { NewsArticle, NewsHeaderContent } from '../models/news.model';
+import type { PageHeaderContent } from '../../../shared/components/page-header/page-header.component';
+import type { NewsArticle } from '../models/news.model';
 
 export const NEWS_PAGE_SIZE = 6;
 
-export const NEWS_HEADER: NewsHeaderContent = {
+export const NEWS_HEADER: PageHeaderContent = {
   heading: 'Council News',
   description: 'Announcements, program updates, and community stories from Pennsbury Recreation Council',
   breadcrumbs: [

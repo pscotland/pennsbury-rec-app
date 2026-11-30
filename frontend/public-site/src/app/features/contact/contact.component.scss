@@ -1,1 +1,36 @@
-/* Styles for the contact component. */
+@use 'design-tokens' as t;
+
+:host {
+  display: block;
+}
+
+.contact-page {
+  font-family: t.$font-family;
+}
+
+.contact-main {
+  background: t.$surface-bg;
+  padding: t.$space-14 t.$section-gutter t.$space-24;
+}
+
+.contact-main__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: t.$space-8;
+  align-items: start;
+  max-width: t.$content-max-width;
+  margin: 0 auto;
+}
+
+@media (min-width: #{t.$bp-desktop}) {
+  .contact-main__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: t.$space-10;
+  }
+}
+
+@media (max-width: #{t.$bp-mobile}) {
+  .contact-main {
+    padding: t.$space-8 t.$space-4 t.$space-16;
+  }
+}

@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { AppButtonComponent } from '../../shared/components/app-button/app-button.component';
-import { BreadcrumbComponent } from '../../shared/components/breadcrumb/breadcrumb.component';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
+import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { NewsCardComponent } from './components/news-card/news-card.component';
 import { NEWS_HEADER, NEWS_PAGE_SIZE } from './data/news.mock';
 import { NewsService } from './services/news.service';
@@ -9,7 +9,7 @@ import { NewsService } from './services/news.service';
 @Component({
   selector: 'app-news',
   standalone: true,
-  imports: [AppButtonComponent, BreadcrumbComponent, EmptyStateComponent, NewsCardComponent],
+  imports: [AppButtonComponent, EmptyStateComponent, NewsCardComponent, PageHeaderComponent],
   templateUrl: './news.component.html',
   styleUrl: './news.component.scss'
 })

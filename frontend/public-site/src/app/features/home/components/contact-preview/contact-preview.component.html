@@ -8,7 +8,7 @@
     />
 
     <div class="contact-preview__grid">
-      @for (item of contactItems; track item.label) {
+      @for (item of contactItems(); track item.label) {
         <app-info-card
           [icon]="item.icon"
           [label]="item.label"
@@ -18,7 +18,12 @@
       }
     </div>
 
-    <app-map-placeholder [address]="mapAddress" height="220px" class="contact-preview__map" />
+    <app-map-placeholder
+      [address]="mapAddress()"
+      [directionsUrl]="directionsUrl()"
+      height="220px"
+      class="contact-preview__map"
+    />
 
     <div class="contact-preview__actions">
       <app-button variant="primary" [routerLink]="contactRoute">

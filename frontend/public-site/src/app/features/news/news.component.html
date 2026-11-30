@@ -1,11 +1,9 @@
 <div class="news-page">
-  <header class="news-header">
-    <div class="news-header__container">
-      <app-breadcrumb [items]="header.breadcrumbs" />
-      <h1 class="news-header__title">{{ header.heading }}</h1>
-      <p class="news-header__description">{{ header.description }}</p>
-    </div>
-  </header>
+  <app-page-header
+    [heading]="header.heading"
+    [description]="header.description"
+    [breadcrumbs]="header.breadcrumbs"
+  />
 
   <div class="news-content">
     <div class="news-content__container">

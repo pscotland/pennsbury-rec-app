@@ -1,5 +1,3 @@
-import type { BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb.component';
-
 export type NewsCategory = 'Announcement' | 'Programs' | 'Community' | 'Sports';
 
 export interface NewsArticle {
@@ -12,10 +10,4 @@ export interface NewsArticle {
   img: string;
   featured?: boolean;
   body?: string;
-}
-
-export interface NewsHeaderContent {
-  heading: string;
-  description: string;
-  breadcrumbs: BreadcrumbItem[];
 }

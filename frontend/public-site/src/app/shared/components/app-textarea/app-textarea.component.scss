@@ -35,7 +35,8 @@
     cursor: not-allowed;
   }
 
-  &.ng-invalid.ng-touched {
+  &.ng-invalid.ng-touched,
+  &.app-textarea--invalid {
     border-color: t.$color-error;
     background: t.$color-error-bg;
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);

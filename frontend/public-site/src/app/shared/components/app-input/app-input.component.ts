@@ -20,6 +20,10 @@ export class AppInputComponent implements ControlValueAccessor {
   readonly iconLeft = input<string | null>(null);
   readonly iconRight = input<string | null>(null);
   readonly inputId = input<string | null>(null);
+  readonly invalid = input(false);
+  readonly required = input(false);
+  readonly describedBy = input<string | null>(null);
+  readonly autocomplete = input<string | null>(null);
 
   protected readonly value = signal('');
   protected readonly isDisabled = signal(false);

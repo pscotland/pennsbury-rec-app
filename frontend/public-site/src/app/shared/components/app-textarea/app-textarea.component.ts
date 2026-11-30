@@ -18,6 +18,9 @@ export class AppTextareaComponent implements ControlValueAccessor {
   readonly rows = input(5);
   readonly placeholder = input('');
   readonly inputId = input<string | null>(null);
+  readonly invalid = input(false);
+  readonly required = input(false);
+  readonly describedBy = input<string | null>(null);
 
   protected readonly value = signal('');
   protected readonly isDisabled = signal(false);

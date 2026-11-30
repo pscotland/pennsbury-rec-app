@@ -57,3 +57,17 @@
   color: t.$text-primary;
   word-break: break-word;
 }
+
+.info-card__value--link {
+  text-decoration: none;
+  transition: color t.$transition-fast;
+
+  &:hover {
+    color: t.$color-primary;
+  }
+
+  &:focus-visible {
+    @include t.focus-ring();
+    border-radius: t.$radius-sm;
+  }
+}

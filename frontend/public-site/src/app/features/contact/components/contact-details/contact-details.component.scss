@@ -1,0 +1,151 @@
+@use 'design-tokens' as t;
+
+:host {
+  display: block;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-5;
+}
+
+.contact-details__cards {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-4;
+}
+
+.hours-card,
+.social-card {
+  background: t.$surface-white;
+  border: 1px solid t.$border-default;
+  border-radius: t.$radius-card;
+  box-shadow: t.$shadow-card;
+  padding: t.$space-6;
+}
+
+.hours-card__header {
+  display: flex;
+  align-items: center;
+  gap: t.$space-3;
+  margin-bottom: t.$space-4;
+}
+
+.hours-card__icon {
+  @include t.icon-container(40px, t.$radius-icon, t.$color-purple);
+}
+
+.hours-card__title,
+.social-card__title {
+  font-size: t.$text-body-md;
+  font-weight: t.$weight-extrabold;
+  color: t.$text-primary;
+  margin: 0;
+}
+
+.hours-card__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hours-card__row {
+  border-bottom: 1px solid t.$surface-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.hours-card__days,
+.hours-card__hours {
+  padding: t.$space-3 0;
+  font-size: t.$text-body-xs;
+}
+
+.hours-card__days {
+  text-align: left;
+  font-weight: t.$weight-medium;
+  color: t.$text-muted;
+}
+
+.hours-card__hours {
+  text-align: right;
+  font-weight: t.$weight-semibold;
+  color: t.$text-primary;
+}
+
+.hours-card__row--closed .hours-card__hours {
+  color: t.$text-muted;
+}
+
+.social-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-3;
+  list-style: none;
+  margin: t.$space-4 0 0;
+  padding: 0;
+}
+
+.social-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: t.$radius-icon;
+  background: t.$surface-divider;
+  color: t.$text-muted;
+  text-decoration: none;
+  transition: background t.$transition-fast, color t.$transition-fast, transform t.$transition-fast;
+
+  .pi {
+    font-size: 1.125rem;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    @include t.focus-ring();
+  }
+
+  &--facebook:hover {
+    background: rgba(59, 130, 246, 0.12);
+    color: t.$color-facebook;
+  }
+
+  &--twitter:hover {
+    background: rgba(96, 165, 250, 0.14);
+    color: t.$color-twitter;
+  }
+
+  &--instagram:hover {
+    background: rgba(244, 114, 182, 0.14);
+    color: t.$color-instagram;
+  }
+
+  &--youtube:hover {
+    background: rgba(239, 68, 68, 0.12);
+    color: t.$color-youtube;
+  }
+
+  &--linkedin:hover {
+    background: rgba(59, 130, 246, 0.12);
+    color: t.$color-facebook;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

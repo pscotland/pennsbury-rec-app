@@ -1,4 +1,14 @@
-<section>
-  <h1>Contact</h1>
-  <p>TODO: Add the contact form and council details.</p>
-</section>
+<div class="contact-page">
+  <app-page-header
+    [heading]="header.heading"
+    [description]="header.description"
+    [breadcrumbs]="header.breadcrumbs"
+  />
+
+  <section class="contact-main" aria-label="Contact details and message form">
+    <div class="contact-main__grid">
+      <app-contact-details />
+      <app-contact-form />
+    </div>
+  </section>
+</div>
