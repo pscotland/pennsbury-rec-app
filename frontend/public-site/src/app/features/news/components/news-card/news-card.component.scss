@@ -5,7 +5,6 @@
   height: 100%;
 }
 
-// --- Standard card ---
 .news-card {
   @include t.card-base();
   display: flex;
@@ -58,10 +57,13 @@
   align-items: center;
   gap: 5px;
   font-size: t.$text-micro;
-  color: t.$text-placeholder;
-  margin-bottom: 12px;
+  color: t.$text-muted;
 
   .pi { font-size: 0.875rem; }
+}
+
+.news-card__body .news-card__date {
+  margin-bottom: t.$space-3;
 }
 
 .news-card__title {
@@ -101,14 +103,12 @@
   }
 }
 
-// --- Featured card ---
+// Featured layout
 .news-card--featured {
   border-radius: t.$radius-card-xl;
   box-shadow: t.$shadow-card-md;
-  overflow: hidden;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  transform: none;
 
   &:hover {
     transform: none;
@@ -118,11 +118,13 @@
 
 .news-card__featured-image {
   min-height: 320px;
-  background: #dbeafe;
+  background: t.$surface-nav-pill-active;
   position: relative;
   overflow: hidden;
 
   img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -152,10 +154,10 @@
 
 .news-card__accent-bar {
   display: inline-block;
-  width: 2px;
+  width: 3px;
   height: 24px;
   background: t.$color-primary;
-  border-radius: 1px;
+  border-radius: 2px;
 }
 
 .news-card__featured-eyebrow {

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'app-form-field',
@@ -12,4 +12,6 @@ export class FormFieldComponent {
   readonly required = input(false);
   readonly optional = input(false);
   readonly errorMessage = input<string | null>(null);
+
+  readonly errorId = computed(() => (this.fieldId() ? `${this.fieldId()}-error` : null));
 }

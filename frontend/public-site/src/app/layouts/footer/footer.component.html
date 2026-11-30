@@ -37,32 +37,34 @@
       <section aria-labelledby="footer-contact-title" class="site-footer__section site-footer__section--desktop">
         <h2 id="footer-contact-title" class="site-footer__title">Contact Information</h2>
         <ul class="site-footer__list site-footer__muted">
-          <li>TODO: Add street address placeholder.</li>
-          <li>TODO: Add phone placeholder.</li>
-          <li>TODO: Add email placeholder.</li>
-          <li>TODO: Add office hours placeholder.</li>
+          <li>{{ address() }}</li>
+          <li><a [href]="phoneHref()" class="site-footer__link">{{ phone() }}</a></li>
+          <li><a [href]="emailHref()" class="site-footer__link">{{ email() }}</a></li>
+          <li>{{ officeHours() }}</li>
         </ul>
       </section>
 
-      <section aria-labelledby="footer-social-title" class="site-footer__section site-footer__section--social">
-        <h2 id="footer-social-title" class="site-footer__title">Social Media</h2>
-        <ul class="site-footer__social" aria-label="Social media links">
-          @for (socialLink of socialLinks; track socialLink.label) {
-            <li>
-              <a
-                href="#"
-                class="site-footer__social-link"
-                [attr.aria-label]="socialLink.label"
-                [attr.title]="socialLink.label"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i [class]="socialLink.iconClass" aria-hidden="true"></i>
-              </a>
-            </li>
-          }
-        </ul>
-      </section>
+      @if (socialLinks().length > 0) {
+        <section aria-labelledby="footer-social-title" class="site-footer__section site-footer__section--social">
+          <h2 id="footer-social-title" class="site-footer__title">Social Media</h2>
+          <ul class="site-footer__social" aria-label="Social media links">
+            @for (socialLink of socialLinks(); track socialLink.platform) {
+              <li>
+                <a
+                  [href]="socialLink.url"
+                  class="site-footer__social-link"
+                  [attr.aria-label]="socialLink.label"
+                  [attr.title]="socialLink.label"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i [class]="'pi ' + socialIcons[socialLink.platform]" aria-hidden="true"></i>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
     </div>
 
     <div class="site-footer__meta">

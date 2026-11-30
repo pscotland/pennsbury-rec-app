@@ -18,5 +18,6 @@ export class ContactPreviewComponent {
 
   protected readonly contactItems = this.homeService.contactItems;
   protected readonly mapAddress = this.homeService.mapAddress;
+  protected readonly directionsUrl = this.homeService.directionsUrl;
   protected readonly contactRoute = ['/contact'];
 }

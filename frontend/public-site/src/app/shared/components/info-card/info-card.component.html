@@ -4,6 +4,10 @@
   </div>
   <div class="info-card__body">
     <span class="info-card__label">{{ label() }}</span>
-    <span class="info-card__value">{{ value() }}</span>
+    @if (href()) {
+      <a class="info-card__value info-card__value--link" [href]="href()">{{ value() }}</a>
+    } @else {
+      <span class="info-card__value">{{ value() }}</span>
+    }
   </div>
 </div>

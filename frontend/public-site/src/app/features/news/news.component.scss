@@ -1,1 +1,57 @@
-/* Styles for the news component. */
+@use 'design-tokens' as t;
+
+:host {
+  display: block;
+}
+
+.news-page {
+  font-family: t.$font-family;
+}
+
+.news-content__container {
+  max-width: t.$content-max-width;
+  margin: 0 auto;
+}
+
+.news-content {
+  background: t.$surface-bg;
+  padding: t.$space-14 t.$section-gutter t.$space-24;
+}
+
+.news-featured {
+  margin-bottom: t.$space-14;
+}
+
+.news-recent__heading {
+  font-size: t.$text-card-heading;
+  font-weight: t.$weight-extrabold;
+  color: t.$text-primary;
+  margin: 0 0 t.$space-6;
+}
+
+.news-recent__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: t.$space-6;
+  align-items: stretch;
+}
+
+.news-recent__more {
+  display: flex;
+  justify-content: center;
+  margin-top: t.$space-12;
+}
+
+@media (max-width: #{t.$bp-mobile}) {
+  .news-content {
+    padding: t.$space-8 t.$space-4 t.$space-16;
+  }
+
+  .news-featured {
+    margin-bottom: t.$space-10;
+  }
+
+  .news-recent__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,15 +1,9 @@
 import { Component, input, computed } from '@angular/core';
 import { TitleCasePipe } from '@angular/common';
+import { SOCIAL_PLATFORM_ICONS } from '../../../core/constants/contact-info.constants';
+import type { SocialPlatform } from '../../../core/models/contact-info.model';
 
-export type SocialPlatform = 'facebook' | 'twitter' | 'instagram' | 'youtube' | 'linkedin';
-
-const PLATFORM_ICONS: Record<SocialPlatform, string> = {
-  facebook: 'pi-facebook',
-  twitter: 'pi-twitter',
-  instagram: 'pi-instagram',
-  youtube: 'pi-youtube',
-  linkedin: 'pi-linkedin'
-};
+export type { SocialPlatform };
 
 @Component({
   selector: 'app-social-icon-button',
@@ -22,5 +16,5 @@ export class SocialIconButtonComponent {
   readonly platform = input.required<SocialPlatform>();
   readonly href = input('#');
 
-  protected readonly iconClass = computed(() => `pi ${PLATFORM_ICONS[this.platform()] ?? 'pi-external-link'}`);
+  protected readonly iconClass = computed(() => `pi ${SOCIAL_PLATFORM_ICONS[this.platform()] ?? 'pi-external-link'}`);
 }

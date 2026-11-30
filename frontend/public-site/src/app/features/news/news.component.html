@@ -1,4 +1,42 @@
-<section>
-  <h1>News</h1>
-  <p>TODO: Add the news and announcements feed.</p>
-</section>
+<div class="news-page">
+  <app-page-header
+    [heading]="header.heading"
+    [description]="header.description"
+    [breadcrumbs]="header.breadcrumbs"
+  />
+
+  <div class="news-content">
+    <div class="news-content__container">
+      @if (featuredArticle(); as featured) {
+        <section class="news-featured" aria-label="Featured story">
+          <app-news-card [article]="featured" [featured]="true" />
+        </section>
+
+        @if (visibleArticles().length > 0) {
+          <section class="news-recent" aria-labelledby="recent-stories-heading">
+            <h2 id="recent-stories-heading" class="news-recent__heading">Recent Stories</h2>
+            <div class="news-recent__grid">
+              @for (article of visibleArticles(); track article.id) {
+                <app-news-card [article]="article" />
+              }
+            </div>
+
+            @if (hasMore()) {
+              <div class="news-recent__more">
+                <app-button variant="outline" (clicked)="loadMore()">
+                  Load More Stories
+                </app-button>
+              </div>
+            }
+          </section>
+        }
+      } @else {
+        <app-empty-state
+          emoji="📰"
+          heading="No news yet"
+          body="Check back soon for announcements and community stories."
+        />
+      }
+    </div>
+  </div>
+</div>

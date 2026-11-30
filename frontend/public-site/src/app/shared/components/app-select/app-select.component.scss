@@ -30,6 +30,15 @@
       outline: none;
     }
 
+    &.app-select--invalid {
+      border-color: t.$color-error;
+      background: t.$color-error-bg;
+
+      .p-select-label {
+        background: transparent;
+      }
+    }
+
     &.p-disabled {
       background: #f3f4f6;
       opacity: 1;

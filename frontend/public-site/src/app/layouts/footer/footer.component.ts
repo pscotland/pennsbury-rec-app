@@ -1,12 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { SOCIAL_PLATFORM_ICONS } from '../../core/constants/contact-info.constants';
 import { PUBLIC_PRIMARY_NAV } from '../../core/constants/public-navigation.constants';
-
-interface SocialLink {
-  label: string;
-  iconClass: string;
-}
+import { ContactInfoService } from '../../core/services/contact-info.service';
 
 @Component({
   selector: 'app-footer',
@@ -16,12 +13,17 @@ interface SocialLink {
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
+  private readonly contactInfo = inject(ContactInfoService);
+
   protected readonly quickLinks = PUBLIC_PRIMARY_NAV;
   protected readonly currentYear = new Date().getFullYear();
-  protected readonly socialLinks: readonly SocialLink[] = [
-    { label: 'Facebook', iconClass: 'pi pi-facebook' },
-    { label: 'Twitter', iconClass: 'pi pi-twitter' },
-    { label: 'Instagram', iconClass: 'pi pi-instagram' },
-    { label: 'LinkedIn', iconClass: 'pi pi-linkedin' }
-  ];
+  protected readonly socialIcons = SOCIAL_PLATFORM_ICONS;
+
+  protected readonly address = this.contactInfo.fullAddress;
+  protected readonly phone = this.contactInfo.phone;
+  protected readonly phoneHref = this.contactInfo.phoneHref;
+  protected readonly email = this.contactInfo.email;
+  protected readonly emailHref = this.contactInfo.emailHref;
+  protected readonly officeHours = this.contactInfo.officeHoursSummary;
+  protected readonly socialLinks = this.contactInfo.socialLinks;
 }

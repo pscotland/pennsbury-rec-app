@@ -11,4 +11,5 @@ export class InfoCardComponent {
   readonly label = input.required<string>();
   readonly value = input.required<string>();
   readonly iconColor = input('#2563eb');
+  readonly href = input<string | null>(null);
 }

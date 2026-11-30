@@ -5,7 +5,8 @@
   [placeholder]="placeholder()"
   [disabled]="isDisabled()"
   [inputId]="inputId() ?? undefined"
+  [ariaLabel]="ariaLabel() ?? undefined"
   [ngModel]="selectedValue()"
   (ngModelChange)="handleChange($event)"
-  styleClass="app-select"
+  [styleClass]="invalid() ? 'app-select app-select--invalid' : 'app-select'"
 />

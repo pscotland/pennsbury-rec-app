@@ -1,0 +1,98 @@
+@use 'design-tokens' as t;
+
+:host {
+  display: block;
+}
+
+.contact-form-card {
+  background: t.$surface-white;
+  border: 1px solid t.$border-default;
+  border-radius: t.$radius-card-xl;
+  box-shadow: t.$shadow-card-md;
+  padding: t.$space-10;
+}
+
+.contact-form__title {
+  font-size: t.$text-card-heading;
+  font-weight: t.$weight-extrabold;
+  color: t.$text-primary;
+  margin: 0 0 t.$space-2;
+}
+
+.contact-form__intro {
+  font-size: t.$text-body-sm;
+  color: t.$text-muted;
+  line-height: 1.6;
+  margin: 0 0 t.$space-8;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: t.$space-4;
+}
+
+.contact-form__error {
+  display: flex;
+  align-items: center;
+  gap: t.$space-2;
+  margin: 0 0 t.$space-4;
+  padding: t.$space-3 t.$space-4;
+  font-size: t.$text-label;
+  font-weight: t.$weight-medium;
+  color: t.$color-error-text;
+  background: t.$color-error-bg;
+  border: 1px solid t.$color-error-border;
+  border-radius: t.$radius-lg;
+}
+
+.contact-form__privacy {
+  font-size: t.$text-micro;
+  color: t.$text-muted;
+  line-height: 1.6;
+  margin: t.$space-4 0 0;
+}
+
+.contact-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: t.$space-10 t.$space-4;
+}
+
+.contact-success__icon {
+  @include t.icon-container(64px, t.$radius-circle, t.$color-success);
+  font-size: 1.75rem;
+  margin-bottom: t.$space-5;
+}
+
+.contact-success__title {
+  font-size: t.$text-card-heading;
+  font-weight: t.$weight-extrabold;
+  color: t.$text-primary;
+  margin: 0 0 t.$space-3;
+
+  &:focus-visible {
+    @include t.focus-ring();
+    border-radius: t.$radius-sm;
+  }
+}
+
+.contact-success__text {
+  max-width: 420px;
+  font-size: t.$text-body-sm;
+  color: t.$text-muted;
+  line-height: 1.7;
+  margin: 0 0 t.$space-8;
+}
+
+@media (max-width: #{t.$bp-mobile}) {
+  .contact-form-card {
+    padding: t.$space-6 t.$space-5;
+  }
+
+  .contact-form__row {
+    grid-template-columns: 1fr;
+  }
+}

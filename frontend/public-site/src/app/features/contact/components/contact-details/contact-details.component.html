@@ -1,0 +1,51 @@
+<div class="contact-details">
+  <div class="contact-details__cards">
+    <app-info-card icon="pi-map-marker" label="Visit Us" [value]="address()" iconColor="#2563EB" />
+    <app-info-card icon="pi-phone" label="Call Us" [value]="phone()" [href]="phoneHref()" iconColor="#16A34A" />
+    <app-info-card icon="pi-envelope" label="Email Us" [value]="email()" [href]="emailHref()" iconColor="#F97316" />
+  </div>
+
+  <section class="hours-card" aria-labelledby="office-hours-title">
+    <div class="hours-card__header">
+      <span class="hours-card__icon" aria-hidden="true">
+        <i class="pi pi-clock"></i>
+      </span>
+      <h2 id="office-hours-title" class="hours-card__title">Office Hours</h2>
+    </div>
+    <table class="hours-card__table">
+      <caption class="sr-only">Office hours by day</caption>
+      <tbody>
+        @for (entry of officeHours(); track entry.days) {
+          <tr class="hours-card__row" [class.hours-card__row--closed]="entry.closed">
+            <th scope="row" class="hours-card__days">{{ entry.days }}</th>
+            <td class="hours-card__hours">{{ entry.hours }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <app-map-placeholder [address]="address()" [directionsUrl]="directionsUrl()" height="200px" />
+
+  @if (socialLinks().length > 0) {
+    <section class="social-card" aria-labelledby="follow-us-title">
+      <h2 id="follow-us-title" class="social-card__title">Follow Us</h2>
+      <ul class="social-card__list">
+        @for (link of socialLinks(); track link.platform) {
+          <li>
+            <a
+              [href]="link.url"
+              [class]="'social-card__link social-card__link--' + link.platform"
+              [attr.aria-label]="link.label + ' (opens in a new tab)'"
+              [attr.title]="link.label"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i [class]="'pi ' + socialIcons[link.platform]" aria-hidden="true"></i>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

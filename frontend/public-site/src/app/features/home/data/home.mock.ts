@@ -32,6 +32,10 @@ export interface HomeContactItem {
   iconColor: string;
 }
 
+export interface HomeContactItemDef extends Omit<HomeContactItem, 'value'> {
+  key: 'address' | 'phone' | 'email' | 'hours';
+}
+
 export const HOME_HERO: HomeHeroContent = {
   badge: 'Pennsbury Recreation Council',
   heading: 'Where Every Family',
@@ -107,31 +111,9 @@ export const HOME_SPONSORS: Sponsor[] = [
   { id: 'pennsbury-printing', name: 'Pennsbury Printing Co.', color: '#2563EB', abbreviation: 'RPC' }
 ];
 
-export const HOME_CONTACT_ITEMS: HomeContactItem[] = [
-  {
-    icon: 'pi-map-marker',
-    label: 'Address',
-    value: '400 Oak Avenue, Pennsbury, MD 92501',
-    iconColor: '#2563EB'
-  },
-  {
-    icon: 'pi-phone',
-    label: 'Phone',
-    value: '(951) 555-0182',
-    iconColor: '#16A34A'
-  },
-  {
-    icon: 'pi-envelope',
-    label: 'Email',
-    value: 'info@pennsburyrec.org',
-    iconColor: '#F97316'
-  },
-  {
-    icon: 'pi-clock',
-    label: 'Office Hours',
-    value: 'Mon-Fri 8AM-6PM | Sat 9AM-2PM',
-    iconColor: '#7C3AED'
-  }
+export const HOME_CONTACT_ITEM_DEFS: readonly HomeContactItemDef[] = [
+  { key: 'address', icon: 'pi-map-marker', label: 'Address', iconColor: '#2563EB' },
+  { key: 'phone', icon: 'pi-phone', label: 'Phone', iconColor: '#16A34A' },
+  { key: 'email', icon: 'pi-envelope', label: 'Email', iconColor: '#F97316' },
+  { key: 'hours', icon: 'pi-clock', label: 'Office Hours', iconColor: '#7C3AED' }
 ];
-
-export const HOME_MAP_ADDRESS = '400 Oak Avenue, Pennsbury MD 92501';

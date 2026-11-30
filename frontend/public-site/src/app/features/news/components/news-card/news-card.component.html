@@ -1,0 +1,58 @@
+@if (featured()) {
+  <article class="news-card news-card--featured">
+    <div class="news-card__featured-image">
+      <img [src]="article().img" [alt]="article().title" />
+    </div>
+    <div class="news-card__featured-body">
+      <div class="news-card__featured-label">
+        <span class="news-card__accent-bar" aria-hidden="true"></span>
+        <span class="news-card__featured-eyebrow">Featured Story</span>
+      </div>
+      <div class="news-card__meta">
+        <app-badge type="category" [value]="article().category" />
+        <time class="news-card__date" [attr.datetime]="article().dateIso">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          {{ article().date }}
+        </time>
+      </div>
+      <h2 class="news-card__featured-title">{{ article().title }}</h2>
+      <p class="news-card__excerpt">{{ article().excerpt }}</p>
+      @if (article().body) {
+        <p class="news-card__body-preview">{{ article().body }}</p>
+      }
+      <div>
+        <app-button
+          variant="primary"
+          [routerLink]="['/news', article().id]"
+          [ariaLabel]="'Read full story: ' + article().title"
+        >
+          Read Full Story
+          <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </app-button>
+      </div>
+    </div>
+  </article>
+} @else {
+  <article class="news-card">
+    <div class="news-card__image">
+      <img [src]="article().img" [alt]="article().title" loading="lazy" />
+      <app-badge type="category" [value]="article().category" class="news-card__cat-badge" />
+    </div>
+    <div class="news-card__body">
+      <time class="news-card__date" [attr.datetime]="article().dateIso">
+        <i class="pi pi-calendar" aria-hidden="true"></i>
+        {{ article().date }}
+      </time>
+      <h3 class="news-card__title">{{ article().title }}</h3>
+      <p class="news-card__excerpt">{{ article().excerpt }}</p>
+      <a
+        [routerLink]="['/news', article().id]"
+        class="news-card__read-more"
+        [attr.aria-label]="'Read more: ' + article().title"
+      >
+        Read More
+        <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </article>
+}

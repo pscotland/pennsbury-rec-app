@@ -24,6 +24,8 @@ export class AppSelectComponent implements ControlValueAccessor {
   readonly options = input<SelectOption[]>([]);
   readonly placeholder = input('Select an option');
   readonly inputId = input<string | null>(null);
+  readonly ariaLabel = input<string | null>(null);
+  readonly invalid = input(false);
 
   protected readonly selectedValue = signal<string | null>(null);
   protected readonly isDisabled = signal(false);

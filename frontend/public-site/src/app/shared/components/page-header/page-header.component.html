@@ -1,0 +1,11 @@
+<header class="page-header">
+  <div class="page-header__container">
+    @if (breadcrumbs().length > 0) {
+      <app-breadcrumb [items]="breadcrumbs()" />
+    }
+    <h1 class="page-header__title">{{ heading() }}</h1>
+    @if (description()) {
+      <p class="page-header__description">{{ description() }}</p>
+    }
+  </div>
+</header>

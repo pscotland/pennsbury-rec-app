@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { HomeComponent } from './home.component';
+import { ContactInfoService } from '../../core/services/contact-info.service';
 
 describe('HomeComponent', () => {
   let component: HomeComponent;
@@ -45,5 +46,16 @@ describe('HomeComponent', () => {
 
     expect(el.querySelectorAll('app-event-card').length).toBe(3);
     expect(el.querySelectorAll('app-sponsor-card').length).toBeGreaterThan(0);
+  });
+
+  it('should show contact details from the shared contact configuration', () => {
+    const el: HTMLElement = fixture.nativeElement;
+    const contactInfo = TestBed.inject(ContactInfoService);
+    const preview = el.querySelector('app-contact-preview')!.textContent ?? '';
+
+    expect(preview).toContain(contactInfo.fullAddress());
+    expect(preview).toContain(contactInfo.phone());
+    expect(preview).toContain(contactInfo.email());
+    expect(preview).toContain(contactInfo.officeHoursSummary());
   });
 });

@@ -1,0 +1,60 @@
+@if (article(); as item) {
+  <article class="news-detail">
+    <header class="news-detail__header">
+      <div class="news-detail__container">
+        <app-breadcrumb [items]="breadcrumbs()" />
+        <div class="news-detail__meta">
+          <app-badge type="category" [value]="item.category" />
+          <time class="news-detail__date" [attr.datetime]="item.dateIso">
+            <i class="pi pi-calendar" aria-hidden="true"></i>
+            {{ item.date }}
+          </time>
+        </div>
+        <h1 class="news-detail__title">{{ item.title }}</h1>
+        <p class="news-detail__lead">{{ item.excerpt }}</p>
+      </div>
+    </header>
+
+    <div class="news-detail__content">
+      <div class="news-detail__container news-detail__container--narrow">
+        <img class="news-detail__image" [src]="item.img" [alt]="item.title" />
+
+        @if (item.body) {
+          <p class="news-detail__body">{{ item.body }}</p>
+        }
+
+        <a [routerLink]="['/news']" class="news-detail__back">
+          <i class="pi pi-arrow-left" aria-hidden="true"></i>
+          Back to News
+        </a>
+      </div>
+    </div>
+
+    @if (relatedArticles().length > 0) {
+      <section class="news-related" aria-labelledby="more-stories-heading">
+        <div class="news-detail__container">
+          <h2 id="more-stories-heading" class="news-related__heading">More Stories</h2>
+          <div class="news-related__grid">
+            @for (related of relatedArticles(); track related.id) {
+              <app-news-card [article]="related" />
+            }
+          </div>
+        </div>
+      </section>
+    }
+  </article>
+} @else {
+  <section class="news-not-found">
+    <div class="news-not-found__card">
+      <div class="news-not-found__icon" aria-hidden="true">📰</div>
+      <h1 class="news-not-found__title">Article Not Found</h1>
+      <p class="news-not-found__desc">
+        We couldn't find the story you were looking for. It may have been moved or removed.
+      </p>
+      <a [routerLink]="['/news']" class="news-detail__back">
+        <i class="pi pi-arrow-left" aria-hidden="true"></i>
+        Back to News
+      </a>
+    </div>
+  </section>
+}

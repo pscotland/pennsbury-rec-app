@@ -1,0 +1,105 @@
+<div class="contact-form-card">
+  @if (submitted()) {
+    <div class="contact-success" role="status">
+      <div class="contact-success__icon" aria-hidden="true">
+        <i class="pi pi-check"></i>
+      </div>
+      <h2 #successHeading tabindex="-1" class="contact-success__title">{{ success.heading }}</h2>
+      <p class="contact-success__text">{{ success.message }}</p>
+      <app-button variant="outline" (clicked)="sendAnother()">Send Another Message</app-button>
+    </div>
+  } @else {
+    <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title" class="contact-form__title">Send Us a Message</h2>
+      <p class="contact-form__intro">Fill out the form and a member of our team will get back to you.</p>
+
+      <div class="contact-form__row">
+        <app-form-field label="First Name" [fieldId]="ids.firstName" [required]="true" [errorMessage]="errorFor('firstName')">
+          <app-input
+            formControlName="firstName"
+            [inputId]="ids.firstName"
+            autocomplete="given-name"
+            placeholder="Jane"
+            [required]="true"
+            [invalid]="isInvalid('firstName')"
+            [describedBy]="describedBy('firstName')"
+          />
+        </app-form-field>
+
+        <app-form-field label="Last Name" [fieldId]="ids.lastName" [required]="true" [errorMessage]="errorFor('lastName')">
+          <app-input
+            formControlName="lastName"
+            [inputId]="ids.lastName"
+            autocomplete="family-name"
+            placeholder="Smith"
+            [required]="true"
+            [invalid]="isInvalid('lastName')"
+            [describedBy]="describedBy('lastName')"
+          />
+        </app-form-field>
+      </div>
+
+      <app-form-field label="Email Address" [fieldId]="ids.email" [required]="true" [errorMessage]="errorFor('email')">
+        <app-input
+          formControlName="email"
+          type="email"
+          [inputId]="ids.email"
+          autocomplete="email"
+          placeholder="jane@example.com"
+          [required]="true"
+          [invalid]="isInvalid('email')"
+          [describedBy]="describedBy('email')"
+        />
+      </app-form-field>
+
+      <app-form-field label="Phone Number" [fieldId]="ids.phone" [optional]="true">
+        <app-input
+          formControlName="phone"
+          type="tel"
+          [inputId]="ids.phone"
+          autocomplete="tel"
+          placeholder="(555) 123-4567"
+        />
+      </app-form-field>
+
+      <app-form-field label="Subject" [fieldId]="ids.subject" [required]="true" [errorMessage]="errorFor('subject')">
+        <app-select
+          formControlName="subject"
+          [inputId]="ids.subject"
+          ariaLabel="Subject"
+          placeholder="Select a subject"
+          [options]="subjectOptions"
+          [invalid]="isInvalid('subject')"
+        />
+      </app-form-field>
+
+      <app-form-field label="Message" [fieldId]="ids.message" [required]="true" [errorMessage]="errorFor('message')">
+        <app-textarea
+          formControlName="message"
+          [inputId]="ids.message"
+          [rows]="5"
+          placeholder="How can we help you?"
+          [required]="true"
+          [invalid]="isInvalid('message')"
+          [describedBy]="describedBy('message')"
+        />
+      </app-form-field>
+
+      @if (submitError()) {
+        <p class="contact-form__error" role="alert">
+          <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+          {{ submitError() }}
+        </p>
+      }
+
+      <app-button type="submit" variant="primary" [loading]="submitting()">
+        Send Message
+        <i class="pi pi-send" aria-hidden="true"></i>
+      </app-button>
+
+      <p class="contact-form__privacy">
+        By submitting this form, you agree to our Privacy Policy. We only use your information to respond to your inquiry.
+      </p>
+    </form>
+  }
+</div>
