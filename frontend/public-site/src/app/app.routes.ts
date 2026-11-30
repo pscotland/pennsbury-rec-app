@@ -31,6 +31,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/news/news.component').then((m) => m.NewsComponent)
       },
       {
+        path: `${PUBLIC_ROUTE_SEGMENTS.news}/:id`,
+        loadComponent: () =>
+          import('./features/news/components/news-detail/news-detail.component').then(
+            (m) => m.NewsDetailComponent
+          )
+      },
+      {
         path: PUBLIC_ROUTE_SEGMENTS.contact,
         loadComponent: () => import('./features/contact/contact.component').then((m) => m.ContactComponent)
       }

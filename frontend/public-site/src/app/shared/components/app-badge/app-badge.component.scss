@@ -49,6 +49,9 @@
 
 // --- Category badges (news articles) ---
 .badge--category {
+  background: t.$surface-divider;
+  color: t.$text-secondary;
+
   &.badge--announcement {
     background: #dbeafe;
     color: #1e40af;
